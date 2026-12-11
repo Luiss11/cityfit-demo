@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>City Fit Durango · Demo</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f10;--panel:#16191b;--card:#1c2023;--ink:#f2f4f2;--mute:#9aa29d;--line:#2a2f33;--acc:#c6ff3d;--acc2:#3dd6ff;--bad:#ff5a4e;--warn:#ffc44d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Inter Tight",system-ui,sans-serif}
+h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;margin:0;line-height:.95;text-transform:uppercase;letter-spacing:.01em}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+.wrap{max-width:1140px;margin:0 auto;padding:0 max(4vw,16px)}
+.small{font-size:13px;color:var(--mute)}
+.demo{background:var(--acc);color:#0d0f10;font-size:12.5px;text-align:center;padding:7px 12px;font-weight:600}
+header{position:sticky;top:0;z-index:40;background:rgba(13,15,16,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.wm{font-family:"Big Shoulders Display";font-weight:900;font-size:28px;letter-spacing:.02em}.wm span{color:var(--acc)}
+.mode{display:flex;gap:6px}.mode button{border:1px solid var(--line);background:none;color:var(--mute);border-radius:99px;padding:8px 14px;min-height:40px;font-size:13.5px;font-weight:600}
+.mode button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero{padding:clamp(40px,7vw,88px) 0 clamp(30px,5vw,56px);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(198,255,61,.05) 46px 48px)}
+.hero .in{position:relative}
+.hero h1{font-size:clamp(64px,13vw,150px)}
+.hero h1 span{color:var(--acc);display:block}
+.hero p{color:var(--mute);max-width:520px;margin:16px 0 24px;font-size:17px}
+.btn{border:0;background:var(--acc);color:#0d0f10;border-radius:12px;padding:14px 22px;min-height:50px;font-weight:700}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.facts span{border:1px solid var(--line);border-radius:99px;padding:7px 14px;font-size:13.5px;color:var(--mute)}
+.sec{padding:clamp(36px,6vw,70px) 0}
+.sec h2{font-size:clamp(40px,6vw,68px)}
+.lead{color:var(--mute);max-width:580px;margin:10px 0 24px}
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pl.hot{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.pl h3{font-size:30px}.pl .p{font-family:"Big Shoulders Display";font-weight:900;font-size:46px;line-height:1}.pl .p small{font-family:"Inter Tight";font-size:14px;font-weight:500;color:var(--mute)}
+.pl ul{margin:4px 0 8px;padding-left:18px;color:var(--mute);font-size:14px}
+.pl .btn{margin-top:auto}
+.tag{align-self:flex-start;background:var(--acc);color:#0d0f10;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px}
+.days{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
+.days button{flex:none;border:1px solid var(--line);background:none;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600;color:var(--mute)}
+.days button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.cx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:8px}
+.cx .t{display:flex;justify-content:space-between;align-items:baseline}.cx h3{font-size:28px}.cx .h{font-weight:700;color:var(--acc2)}
+.cup{height:8px;background:#262b2f;border-radius:99px;overflow:hidden}.cup i{display:block;height:100%;background:var(--acc)}
+.cx .btn{padding:10px 14px;min-height:44px}
+.cx .btn.done{background:none;border:1px solid var(--acc);color:var(--acc)}
+.cx .btn:disabled{background:#262b2f;color:var(--mute);cursor:not-allowed}
+.me{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.me{grid-template-columns:minmax(0,1fr)}}
+.cred{background:linear-gradient(150deg,#1d2b0b,#0d0f10 60%);border:1px solid #3b4a1a;border-radius:22px;padding:20px;display:grid;gap:12px}
+.cred .wm{font-size:24px}.cred svg{background:#fff;border-radius:12px;padding:10px;width:170px;justify-self:center}
+.cred .st{display:flex;justify-content:space-between;font-size:14px}.cred b{color:var(--acc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.fld{display:grid;gap:6px;margin-bottom:10px}.fld select,.fld input{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px;min-height:46px}
+.rep{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.pill{border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-ok{background:rgba(198,255,61,.15);color:var(--acc)}.p-w{background:rgba(255,196,77,.15);color:var(--warn)}.p-b{background:rgba(255,90,78,.15);color:var(--bad)}
+/* panel */
+#adm{display:none;padding:30px 0 60px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 24px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}.kpi b{font-family:"Big Shoulders Display";font-size:44px;line-height:1;display:block}.kpi span{font-size:13px;color:var(--mute)}
+@media(max-width:760px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}}
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.chart div{flex:1;background:#2c3236;border-radius:5px 5px 0 0;position:relative}.chart div.pk{background:var(--acc)}
+.chart div span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--mute)}
+.vn{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.vn button{border:1px solid var(--line);background:none;border-radius:10px;padding:8px 10px;font-size:13px;min-height:38px;white-space:nowrap}
+.h3{font-size:30px;margin-bottom:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;place-items:center;z-index:100;padding:18px}
+.modal.on{display:grid}.modal .box{max-width:440px}.modal h3{font-size:34px;margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;text-align:center;font-size:13px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="demo">Demo de Cendra Studio para City Fit Durango · precios, clases y socios de ejemplo</div>
+<header><div class="wrap"><div class="wm">CITY<span>FIT</span></div><nav class="mode"><button class="on" data-m="cli">Socios</button><button data-m="adm">Recepción</button></nav></div></header>
+
+<div id="cli">
+<section class="hero"><div class="wrap in"><h1>Entrena<span>sin filas</span></h1>
+ <p>Inscríbete en línea, aparta tu lugar en la clase antes de que se llene y entra con tu credencial en el celular.</p>
+ <button class="btn" id="go">Ver planes</button> <button class="btn ghost" id="go2">Apartar clase</button>
+ <div class="facts"><span>Aquiles Serdán 1100, Nueva Vizcaya</span><span>L–V 5:00–23:00 · S–D 8:00–16:00</span><span>Pesas · cardio · clases · sauna</span><span>4.6 ★ en Google</span></div></div></section>
+
+<section class="sec wrap" id="planes"><h2>Planes</h2><p class="lead">Paga con tarjeta, transferencia u OXXO y tu membresía se activa al momento. Te avisamos por WhatsApp antes de que venza.</p><div class="plans" id="plans"></div><p class="small" style="margin-top:10px">Precios de ejemplo; el gimnasio los cambia desde su panel.</p></section>
+
+<section class="sec wrap" id="clases" style="padding-top:0"><h2>Clases de la semana</h2><p class="lead">Aparta tu lugar y llega directo. Si no vas, libéralo para alguien más.</p><div class="days" id="days"></div><div class="cl" id="cls"></div></section>
+
+<section class="sec wrap" style="padding-top:0"><h2>Mi cuenta</h2><p class="lead">Tu credencial, tus días restantes y un botón para avisar si una máquina falla.</p>
+ <div class="me"><div class="cred"><div class="wm">CITY<span>FIT</span></div><svg id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg><div class="st"><span>Socio</span><span>Andrea Castro</span></div><div class="st"><span>Plan</span><span>Mensual</span></div><div class="st"><span>Vence en</span><b id="dias">12 días</b></div><div class="st"><span>Clases este mes</span><span id="nCl">7</span></div></div>
+ <div class="box"><h3 style="font-size:30px;margin-bottom:10px">Reportar una máquina</h3>
+  <div class="fld"><label class="small" for="maq">Máquina</label><select id="maq"><option>Curl femoral sentado</option><option>Caminadora 3</option><option>Polea alta</option><option>Bicicleta de spinning 12</option><option>Prensa de pierna</option></select></div>
+  <div class="fld"><label class="small" for="prob">¿Qué tiene?</label><input id="prob" placeholder="Ej. el cable está roto"></div><button class="btn" id="rep" style="width:100%">Enviar reporte</button>
+  <h4 style="margin:18px 0 4px;font-size:14px">Reportes recientes</h4><div id="reps"></div></div></div>
+</section>
+</div>
+
+<section id="adm" class="wrap">
+ <h2 style="font-size:clamp(40px,6vw,64px)">Recepción · hoy</h2>
+ <div class="kpi"><div><b>742</b><span>socios activos</span></div><div><b>38</b><span>membresías vencen esta semana</span></div><div><b id="kA">0</b><span>entradas hoy (credencial QR)</span></div><div><b>$412k</b><span>cobrado este mes</span></div></div>
+ <div class="cols"><div class="box"><h3 class="h3">Afluencia por hora</h3><div class="chart" id="chart"></div><p class="small" style="margin-top:28px">Con esto se ve cuándo poner más instructores y cuándo ofrecer promociones de horario.</p></div>
+ <div class="box"><h3 class="h3">Por vencer</h3><div id="ven"></div><p class="small" style="margin-top:10px">Recordatorio automático por WhatsApp 3 días antes con link de pago.</p></div></div>
+ <div class="box" style="margin-top:20px"><h3 class="h3">Mantenimiento</h3><div id="mt"></div></div>
+</section>
+
+<div class="modal" id="modal"><div class="box"><h3 id="mT"></h3><p id="mB" style="color:var(--mute)"></p><button class="btn" id="mX" style="width:100%">Listo</button></div></div>
+<footer class="wrap">Demo creado por Cendra Studio para City Fit Durango. No es el sitio oficial; precios, clases, socios y reportes son de ejemplo y no se procesa ningún pago.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const mxn=n=>'$'+n.toLocaleString('es-MX');
+const PL=[['Visita',60,'por día',['Acceso a todas las áreas','Sin inscripción']],['Mensual',550,'al mes',['Clases incluidas','Sauna y regaderas','Credencial digital'],1],['Trimestral',1450,'3 meses',['Todo lo del mensual','Ahorras $200']],['Anual',5200,'12 meses',['Todo lo del mensual','Ahorras $1,400','Congela 1 mes']]];
+$('#plans').innerHTML=PL.map((p,i)=>`<div class="pl${p[3]&&p[4]?' hot':''}${i===1?' hot':''}">${i===1?'<span class="tag">Más elegido</span>':''}<h3>${p[0]}</h3><div class="p">${mxn(p[1])} <small>${p[2]}</small></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><button class="btn${i===1?'':' ghost'}" data-i="${i}">Inscribirme</button></div>`).join('');
+$$('#plans button').forEach(b=>b.onclick=()=>{const p=PL[b.dataset.i];modal('¡Bienvenido!',`En la versión real pagas tu plan ${p[0]} de ${mxn(p[1])} aquí mismo, se activa al momento y recibes tu credencial digital por WhatsApp. En este demo no se cobra nada.`)});
+const DS=['Lun','Mar','Mié','Jue','Vie','Sáb'];
+const CL={Lun:[['Spinning','6:00',20,17,'Karla'],['Funcional','7:00',16,9,'Iván'],['Zumba','19:00',25,25,'Mariel'],['Box','20:00',14,11,'Iván']],Mar:[['Yoga','7:00',15,6,'Sofía'],['Spinning','19:00',20,20,'Karla'],['Glúteo y pierna','20:00',18,12,'Mariel']],Mié:[['Spinning','6:00',20,12,'Karla'],['Funcional','7:00',16,16,'Iván'],['Zumba','19:00',25,19,'Mariel'],['Box','20:00',14,8,'Iván']],Jue:[['Yoga','7:00',15,10,'Sofía'],['Spinning','19:00',20,18,'Karla'],['Abdomen','20:00',18,7,'Mariel']],Vie:[['Spinning','6:00',20,9,'Karla'],['Funcional','19:00',16,13,'Iván'],['Zumba','20:00',25,14,'Mariel']],Sáb:[['Spinning','9:00',20,15,'Karla'],['Funcional','10:00',16,6,'Iván']]};
+const S={day:DS[Math.max(0,Math.min(5,(new Date().getDay()+6)%7))],mine:new Set()};
+function days(){$('#days').innerHTML=DS.map(d=>`<button class="${d===S.day?'on':''}">${d}</button>`).join('');[...$('#days').children].forEach((b,i)=>b.onclick=()=>{S.day=DS[i];days();cls()})}
+function cls(){$('#cls').innerHTML=CL[S.day].map((c,i)=>{const k=S.day+i,mine=S.mine.has(k),oc=c[3]+(mine?1:0),full=oc>=c[2]&&!mine;
+ return`<div class="cx"><div class="t"><h3>${c[0]}</h3><span class="h">${c[1]}</span></div><span class="small">Con ${c[4]} · ${oc}/${c[2]} lugares</span><div class="cup"><i style="width:${Math.min(100,oc/c[2]*100)}%"></i></div><button class="btn${mine?' done':''}" data-k="${k}" ${full?'disabled':''}>${mine?'Apartado ✓ · liberar':full?'Lleno · lista de espera':'Apartar lugar'}</button></div>`}).join('');
+ $$('#cls button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;S.mine.has(k)?S.mine.delete(k):S.mine.add(k);$('#nCl').textContent=7+S.mine.size;cls()})}
+function qr(seed){let s=[...seed].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const r=()=>(s=s*1103515245+12345>>>0)/4294967296;let h='<rect width="25" height="25" fill="#fff"/>';
+ const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#0d0f10"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0d0f10"/>`;
+ for(let y=0;y<25;y++)for(let x=0;x<25;x++){if((x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16))continue;if(r()<.48)h+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0d0f10"/>`}
+ $('#qr').innerHTML=h+fin(0,0)+fin(18,0)+fin(0,18)}
+const REP=[['Curl femoral sentado','Cable roto','En reparación','p-w','hace 3 días'],['Caminadora 3','No enciende','Reparada','p-ok','hace 1 semana']];
+function reps(){$('#reps').innerHTML=REP.map(r=>`<div class="rep"><span>${r[0]}<br><span class="small">${r[1]} · ${r[4]}</span></span><span class="pill ${r[3]}">${r[2]}</span></div>`).join('')}
+$('#rep').onclick=()=>{const p=$('#prob').value.trim()||'Sin detalle';REP.unshift([$('#maq').value,p,'Recibido','p-b','ahora']);$('#prob').value='';reps();modal('Reporte enviado','Recepción y el encargado de mantenimiento lo ven al momento, y te avisamos cuando la máquina quede lista.')};
+const modal=(t,b)=>{$('#mT').textContent=t;$('#mB').textContent=b;$('#modal').classList.add('on')};$('#mX').onclick=()=>$('#modal').classList.remove('on');
+$('#go').onclick=()=>$('#planes').scrollIntoView({behavior:'smooth'});$('#go2').onclick=()=>$('#clases').scrollIntoView({behavior:'smooth'});
+// recepción
+const HRS=[5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22],AF=[22,58,71,44,30,26,20,18,24,31,52,63,70,88,96,82,47,19];
+const VEN=[['Luis Herrera','Mensual','mañana'],['Paola Ríos','Trimestral','en 2 días'],['Jorge Méndez','Mensual','en 2 días'],['Daniela Soto','Anual','en 3 días']];
+function renderAdm(){const mx=Math.max(...AF);$('#chart').innerHTML=AF.map((v,i)=>`<div class="${v>=80?'pk':''}" style="height:${v/mx*100}%" title="${v} personas"><span>${HRS[i]}</span></div>`).join('');
+ $('#kA').textContent=AF.slice(0,Math.max(1,new Date().getHours()-4)).reduce((a,b)=>a+b,0);
+ $('#ven').innerHTML=VEN.map(v=>`<div class="vn"><span>${v[0]}<br><span class="small">${v[1]} · vence ${v[2]}</span></span><button>Recordar</button></div>`).join('');
+ $$('#ven button').forEach((b,i)=>b.onclick=()=>{b.textContent='Enviado ✓';b.disabled=true});
+ $('#mt').innerHTML=REP.map(r=>`<div class="rep"><span>${r[0]}<br><span class="small">${r[1]} · reportado ${r[4]}</span></span><span class="pill ${r[3]}">${r[2]}</span></div>`).join('')}
+$$('.mode button').forEach(b=>b.onclick=()=>{$$('.mode button').forEach(x=>x.classList.toggle('on',x===b));const a=b.dataset.m==='adm';$('#cli').style.display=a?'none':'';$('#adm').style.display=a?'block':'none';if(a)renderAdm();scrollTo(0,0)});
+days();cls();qr('andrea-castro-cityfit');reps();
+}
+</script>
+</body>
+</html>
